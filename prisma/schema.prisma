@@ -1,0 +1,35 @@
+generator client {
+ provider = "prisma-client-js"
+}
+
+datasource db {
+  // Para desarrollo local rápido usamos SQLite.
+  // Para desplegar en Vercel / producción serverless, cambia provider a "postgresql"
+  // y configura DATABASE_URL con tu cadena de Supabase, Neon o Postgres.
+ provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model LoyaltyCard {
+  id               String       @id @default(cuid())
+  token            String       @unique
+  clientName       String
+  contact          String?
+  stamps           Int          @default(0)
+  midRewardClaimed Boolean      @default(false)
+  completedCards   Int          @default(0)
+  createdAt        DateTime     @default(now())
+  updatedAt        DateTime     @updatedAt
+  events           StampEvent[]
+}
+
+model StampEvent {
+  id        String      @id @default(cuid())
+  cardId    String
+  type      String      // "STAMP" | "REDEEM_MID" | "REDEEM"
+  stampNum  Int         // 1..10 para STAMP, 5 para REDEEM_MID, 0 para REDEEM
+  createdAt DateTime    @default(now())
+  card      LoyaltyCard @relation(fields: [cardId], references: [id], onDelete: Cascade)
+
+  @@index([cardId, createdAt])
+}

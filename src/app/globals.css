@@ -1,0 +1,63 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==========================================================================
+   PALETA SUSHIQUITA (Negro profundo + Rojo sangre intenso + Blanco limpio)
+   ========================================================================== */
+:root {
+  --brand-bg: #050507;
+  --brand-surface: #0e0e12;
+  --brand-elevated: #17171d;
+  --brand-accent: #dc2626;       /* Rojo sangre intenso */
+  --brand-accent-hover: #b91c1c;
+  --brand-accent-glow: rgba(220, 38, 38, 0.38);
+  --brand-text: #ffffff;
+  --brand-muted: #a1a1aa;
+  --brand-border: #25252e;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  background-color: var(--brand-bg);
+  color: var(--brand-text);
+  overflow-x: hidden;
+}
+
+/* Textura sutil japonesa / puntos oscuros para tarjetas */
+.sushi-card-pattern {
+  background-image: radial-gradient(
+    rgba(255, 255, 255, 0.045) 1px,
+    transparent 1px
+  );
+  background-size: 14px 14px;
+}
+
+/* Utilidades de impresión para el cartel QR de /registro */
+.print-only {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A5 portrait;
+    margin: 12mm;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: flex !important;
+  }
+}
